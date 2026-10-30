@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-05-04T22:23:57.153Z",
-    "createdAt": "2026-05-04T22:23:55.542Z",
-    "versionId": "44a9e8fb-acaa-4553-b10d-154ef3d43c1d",
+    "updatedAt": "2026-10-29T23:14:17.381Z",
+    "createdAt": "2026-10-29T23:13:40.126Z",
+    "versionId": "24572a50-e458-4629-9dd6-bd027c2c8dc5",
     "workflowId": "NDODlDQBUvrwqCwc",
     "nodes": [
       {
@@ -241,7 +241,7 @@
             "cachedResultName": "Clientes",
             "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblkpm3CwBi8WctOZ"
           },
-          "filterByFormula": "=OR(\n  \n  FIND(\"{{ $('id contacto estudiante').item.json.id_contacto_estudiante }}\",{id_record (from Cel Estudiante)})>0,\n  FIND(\"{{ $('variables_1').item.json.email_estudiante }}\",{Email del estudiante})>0,\n  {Nombre del estudiante}=\"{{ $('variables_1').item.json.nombre_estudiante }}\"\n)",
+          "filterByFormula": "=AND(\n  LOWER(TRIM({Nombre del estudiante}))=\"{{ $('variables_1').item.json.nombre_estudiante.trim().toLowerCase() }}\",\n  OR(\n    FIND(\"{{ $('id contacto estudiante').item.json.id_contacto_estudiante }}\",{id_record (from Cel Estudiante)})>0,\n    FIND(\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\",LOWER({Email del estudiante}))>0\n  )\n)",
           "returnAll": false,
           "limit": 1,
           "options": {}
@@ -386,7 +386,7 @@
             "cachedResultName": "Contactos",
             "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblJJ8rZMUm9669EK"
           },
-          "filterByFormula": "={Email}=\"{{ $('variables_1').item.json.email_apoderado }}\"",
+          "filterByFormula": "=OR(LOWER(TRIM({Email}))=\"{{ $('variables_1').item.json.email_apoderado.trim().toLowerCase() }}\", LOWER(TRIM({Email 2}))=\"{{ $('variables_1').item.json.email_apoderado.trim().toLowerCase() }}\")",
           "returnAll": false,
           "limit": 1,
           "options": {}
@@ -1094,7 +1094,6 @@
             "mappingMode": "defineBelow",
             "value": {
               "id": "={{ $json.id }}",
-              "Celular 2": "=",
               "Email": "={{ $('variables_1').item.json.email_apoderado }}",
               "DNI apoderado": "={{ $('variables_1').item.json.dni_apoderado }}",
               "nivel ingles apoderado": "={{ $('variables_1').item.json['nivel_inglés_apoderado'] }}"
@@ -1592,7 +1591,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "Email 2",
@@ -1714,8 +1713,6 @@
             "mappingMode": "defineBelow",
             "value": {
               "id": "={{ $json.id }}",
-              "Celular 2": "=",
-              "Email": "=",
               "Email 2": "={{ $('variables_1').item.json.email_apoderado }}",
               "DNI apoderado": "={{ $('variables_1').item.json.dni_apoderado }}",
               "nivel ingles apoderado": "={{ $('variables_1').item.json['nivel_inglés_apoderado'] }}"
@@ -2059,7 +2056,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "Ultima Int. ISO",
@@ -2213,7 +2210,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "Email 2",
@@ -2394,7 +2391,7 @@
             "cachedResultName": "Contactos",
             "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblJJ8rZMUm9669EK"
           },
-          "filterByFormula": "={Celular}=\"{{ $('variables_1').item.json.email_estudiante }}\"",
+          "filterByFormula": "=OR(LOWER(TRIM({Email}))=\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\", LOWER(TRIM({Email 2}))=\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\")",
           "returnAll": false,
           "limit": 1,
           "options": {}
@@ -4194,7 +4191,6 @@
             "mappingMode": "defineBelow",
             "value": {
               "id": "={{ $json.id }}",
-              "Celular 2": "=",
               "Email": "={{ $('variables_1').item.json.email_estudiante }}"
             },
             "matchingColumns": [
@@ -4690,7 +4686,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "Email 2",
@@ -4790,8 +4786,6 @@
             "mappingMode": "defineBelow",
             "value": {
               "id": "={{ $json.id }}",
-              "Celular 2": "=",
-              "Email": "=",
               "Email 2": "={{ $('variables_1').item.json.email_estudiante }}"
             },
             "matchingColumns": [
@@ -5133,7 +5127,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "Ultima Int. ISO",
@@ -5287,7 +5281,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "Email 2",
@@ -5401,7 +5395,7 @@
             "value": {
               "Cel Estudiante": "={{ $('id contacto estudiante').item.json.id_contacto_estudiante }}",
               "Cel Apoderado": "={{ $('id contacto apoderado').item.json.id_contacto_apoderado }}",
-              "Email del estudiante": "={{ $('variables_1').item.json.email_estudiante }}",
+              "Email del estudiante": "={{ $('email_final').item.json.email_estudiante }}",
               "Email del apoderado": "={{ $('variables_1').item.json.email_apoderado }}",
               "Nombre del estudiante": "={{ $('variables_1').item.json.nombre_estudiante }}",
               "Apoderado": "={{ $('variables_1').item.json.nombre_apoderado }}"
@@ -6213,8 +6207,8 @@
         "type": "n8n-nodes-base.airtable",
         "typeVersion": 2.1,
         "position": [
-          6144,
-          -48
+          6368,
+          0
         ],
         "id": "f7544fbc-9685-45e7-99c8-5582b965ee11",
         "name": "crear - cliente - estudiante",
@@ -6302,7 +6296,6 @@
               "Cel Apoderado": "={{ $('variables_1.1').item.json.id_contactos_apoderados }}",
               "Cel Estudiante": "={{ $('variables_1.1').item.json.id_contactos_estudiantes }}",
               "Email del apoderado": "={{ $('variables_1').item.json.email_apoderado }}",
-              "Email del estudiante": "={{ $('variables_1').item.json.email_estudiante }}",
               "Nombre del estudiante": "={{ $('variables_1').item.json.nombre_estudiante }}",
               "Apoderado": "={{ $('variables_1').item.json.nombre_apoderado }}"
             },
@@ -6373,7 +6366,7 @@
                 "display": true,
                 "type": "string",
                 "readOnly": false,
-                "removed": false
+                "removed": true
               },
               {
                 "id": "Magic link (from Usuarios)",
@@ -13951,6 +13944,71 @@
             "name": "Redis_1"
           }
         }
+      },
+      {
+        "parameters": {
+          "authentication": "airtableOAuth2Api",
+          "operation": "search",
+          "base": {
+            "__rl": true,
+            "value": "appBCL3CWLhCwIjnP",
+            "mode": "list",
+            "cachedResultName": "BioEnglish",
+            "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP"
+          },
+          "table": {
+            "__rl": true,
+            "value": "tblkpm3CwBi8WctOZ",
+            "mode": "list",
+            "cachedResultName": "Clientes",
+            "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblkpm3CwBi8WctOZ"
+          },
+          "filterByFormula": "=LOWER(TRIM({Email del estudiante}))=\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\"",
+          "returnAll": false,
+          "limit": 1,
+          "options": {},
+          "sort": {
+            "property": []
+          }
+        },
+        "type": "n8n-nodes-base.airtable",
+        "typeVersion": 2.2,
+        "position": [
+          6048,
+          0
+        ],
+        "id": "fdea6bb6-629e-4926-89f2-2e6770847d9c",
+        "name": "buscar correo repetido",
+        "alwaysOutputData": true,
+        "credentials": {
+          "airtableOAuth2Api": {
+            "id": "mylJqD7auLJ9sN2T",
+            "name": "Bioenglish_1"
+          }
+        }
+      },
+      {
+        "parameters": {
+          "assignments": {
+            "assignments": [
+              {
+                "id": "d4090a94-c8ae-4685-b5d8-47771a1636ab",
+                "name": "email_estudiante",
+                "value": "={{ (() => {\n  const e = $('variables_1').item.json.email_estudiante.trim().toLowerCase();\n  if (!$('buscar correo repetido').item.json.id) return e;\n  const n = $('variables_1').item.json.nombre_estudiante\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase().trim().split(' ')[0].replace(/[^a-z0-9]/g, '');\n  const [u, d] = e.split('@');\n  return `${u}+${n}@${d}`;\n})() }}",
+                "type": "string"
+              }
+            ]
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.set",
+        "typeVersion": 3.4,
+        "position": [
+          6208,
+          -112
+        ],
+        "id": "e5594d58-57be-4a31-ae81-1e848ccdbaea",
+        "name": "email_final"
       }
     ],
     "connections": {
@@ -14347,7 +14405,7 @@
           ],
           [
             {
-              "node": "crear - cliente - estudiante",
+              "node": "buscar correo repetido",
               "type": "main",
               "index": 0
             }
@@ -14956,14 +15014,36 @@
             }
           ]
         ]
+      },
+      "buscar correo repetido": {
+        "main": [
+          [
+            {
+              "node": "email_final",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "email_final": {
+        "main": [
+          [
+            {
+              "node": "crear - cliente - estudiante",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "authors": "Bioenglish Lat",
-    "name": "Version 44a9e8fb",
+    "name": "Version 24572a50",
     "description": "",
-    "autosaved": false
+    "autosaved": true
   },
-  "activeVersionId": "44a9e8fb-acaa-4553-b10d-154ef3d43c1d",
+  "activeVersionId": "24572a50-e458-4629-9dd6-bd027c2c8dc5",
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -15358,7 +15438,7 @@
         ],
         [
           {
-            "node": "crear - cliente - estudiante",
+            "node": "buscar correo repetido",
             "type": "main",
             "index": 0
           }
@@ -15967,6 +16047,28 @@
           }
         ]
       ]
+    },
+    "buscar correo repetido": {
+      "main": [
+        [
+          {
+            "node": "email_final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "email_final": {
+      "main": [
+        [
+          {
+            "node": "crear - cliente - estudiante",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "createdAt": "2025-12-31T18:24:53.266Z",
@@ -16212,7 +16314,7 @@
           "cachedResultName": "Clientes",
           "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblkpm3CwBi8WctOZ"
         },
-        "filterByFormula": "=OR(\n  \n  FIND(\"{{ $('id contacto estudiante').item.json.id_contacto_estudiante }}\",{id_record (from Cel Estudiante)})>0,\n  FIND(\"{{ $('variables_1').item.json.email_estudiante }}\",{Email del estudiante})>0,\n  {Nombre del estudiante}=\"{{ $('variables_1').item.json.nombre_estudiante }}\"\n)",
+        "filterByFormula": "=AND(\n  LOWER(TRIM({Nombre del estudiante}))=\"{{ $('variables_1').item.json.nombre_estudiante.trim().toLowerCase() }}\",\n  OR(\n    FIND(\"{{ $('id contacto estudiante').item.json.id_contacto_estudiante }}\",{id_record (from Cel Estudiante)})>0,\n    FIND(\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\",LOWER({Email del estudiante}))>0\n  )\n)",
         "returnAll": false,
         "limit": 1,
         "options": {}
@@ -16357,7 +16459,7 @@
           "cachedResultName": "Contactos",
           "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblJJ8rZMUm9669EK"
         },
-        "filterByFormula": "={Email}=\"{{ $('variables_1').item.json.email_apoderado }}\"",
+        "filterByFormula": "=OR(LOWER(TRIM({Email}))=\"{{ $('variables_1').item.json.email_apoderado.trim().toLowerCase() }}\", LOWER(TRIM({Email 2}))=\"{{ $('variables_1').item.json.email_apoderado.trim().toLowerCase() }}\")",
         "returnAll": false,
         "limit": 1,
         "options": {}
@@ -17065,7 +17167,6 @@
           "mappingMode": "defineBelow",
           "value": {
             "id": "={{ $json.id }}",
-            "Celular 2": "=",
             "Email": "={{ $('variables_1').item.json.email_apoderado }}",
             "DNI apoderado": "={{ $('variables_1').item.json.dni_apoderado }}",
             "nivel ingles apoderado": "={{ $('variables_1').item.json['nivel_inglés_apoderado'] }}"
@@ -17563,7 +17664,7 @@
               "display": true,
               "type": "string",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "Email 2",
@@ -17685,8 +17786,6 @@
           "mappingMode": "defineBelow",
           "value": {
             "id": "={{ $json.id }}",
-            "Celular 2": "=",
-            "Email": "=",
             "Email 2": "={{ $('variables_1').item.json.email_apoderado }}",
             "DNI apoderado": "={{ $('variables_1').item.json.dni_apoderado }}",
             "nivel ingles apoderado": "={{ $('variables_1').item.json['nivel_inglés_apoderado'] }}"
@@ -18030,7 +18129,7 @@
               "display": true,
               "type": "string",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "Ultima Int. ISO",
@@ -18184,7 +18283,7 @@
               "display": true,
               "type": "string",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "Email 2",
@@ -18365,7 +18464,7 @@
           "cachedResultName": "Contactos",
           "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblJJ8rZMUm9669EK"
         },
-        "filterByFormula": "={Celular}=\"{{ $('variables_1').item.json.email_estudiante }}\"",
+        "filterByFormula": "=OR(LOWER(TRIM({Email}))=\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\", LOWER(TRIM({Email 2}))=\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\")",
         "returnAll": false,
         "limit": 1,
         "options": {}
@@ -20165,7 +20264,6 @@
           "mappingMode": "defineBelow",
           "value": {
             "id": "={{ $json.id }}",
-            "Celular 2": "=",
             "Email": "={{ $('variables_1').item.json.email_estudiante }}"
           },
           "matchingColumns": [
@@ -20661,7 +20759,7 @@
               "display": true,
               "type": "string",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "Email 2",
@@ -20761,8 +20859,6 @@
           "mappingMode": "defineBelow",
           "value": {
             "id": "={{ $json.id }}",
-            "Celular 2": "=",
-            "Email": "=",
             "Email 2": "={{ $('variables_1').item.json.email_estudiante }}"
           },
           "matchingColumns": [
@@ -21104,7 +21200,7 @@
               "display": true,
               "type": "string",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "Ultima Int. ISO",
@@ -21258,7 +21354,7 @@
               "display": true,
               "type": "string",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "Email 2",
@@ -21372,7 +21468,7 @@
           "value": {
             "Cel Estudiante": "={{ $('id contacto estudiante').item.json.id_contacto_estudiante }}",
             "Cel Apoderado": "={{ $('id contacto apoderado').item.json.id_contacto_apoderado }}",
-            "Email del estudiante": "={{ $('variables_1').item.json.email_estudiante }}",
+            "Email del estudiante": "={{ $('email_final').item.json.email_estudiante }}",
             "Email del apoderado": "={{ $('variables_1').item.json.email_apoderado }}",
             "Nombre del estudiante": "={{ $('variables_1').item.json.nombre_estudiante }}",
             "Apoderado": "={{ $('variables_1').item.json.nombre_apoderado }}"
@@ -22184,8 +22280,8 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        6144,
-        -48
+        6368,
+        0
       ],
       "id": "f7544fbc-9685-45e7-99c8-5582b965ee11",
       "name": "crear - cliente - estudiante",
@@ -22273,7 +22369,6 @@
             "Cel Apoderado": "={{ $('variables_1.1').item.json.id_contactos_apoderados }}",
             "Cel Estudiante": "={{ $('variables_1.1').item.json.id_contactos_estudiantes }}",
             "Email del apoderado": "={{ $('variables_1').item.json.email_apoderado }}",
-            "Email del estudiante": "={{ $('variables_1').item.json.email_estudiante }}",
             "Nombre del estudiante": "={{ $('variables_1').item.json.nombre_estudiante }}",
             "Apoderado": "={{ $('variables_1').item.json.nombre_apoderado }}"
           },
@@ -22344,7 +22439,7 @@
               "display": true,
               "type": "string",
               "readOnly": false,
-              "removed": false
+              "removed": true
             },
             {
               "id": "Magic link (from Usuarios)",
@@ -29922,6 +30017,71 @@
           "name": "Redis_1"
         }
       }
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appBCL3CWLhCwIjnP",
+          "mode": "list",
+          "cachedResultName": "BioEnglish",
+          "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblkpm3CwBi8WctOZ",
+          "mode": "list",
+          "cachedResultName": "Clientes",
+          "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblkpm3CwBi8WctOZ"
+        },
+        "filterByFormula": "=LOWER(TRIM({Email del estudiante}))=\"{{ $('variables_1').item.json.email_estudiante.trim().toLowerCase() }}\"",
+        "returnAll": false,
+        "limit": 1,
+        "options": {},
+        "sort": {
+          "property": []
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.2,
+      "position": [
+        6048,
+        0
+      ],
+      "id": "fdea6bb6-629e-4926-89f2-2e6770847d9c",
+      "name": "buscar correo repetido",
+      "alwaysOutputData": true,
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "mylJqD7auLJ9sN2T",
+          "name": "Bioenglish_1"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d4090a94-c8ae-4685-b5d8-47771a1636ab",
+              "name": "email_estudiante",
+              "value": "={{ (() => {\n  const e = $('variables_1').item.json.email_estudiante.trim().toLowerCase();\n  if (!$('buscar correo repetido').item.json.id) return e;\n  const n = $('variables_1').item.json.nombre_estudiante\n    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '')\n    .toLowerCase().trim().split(' ')[0].replace(/[^a-z0-9]/g, '');\n  const [u, d] = e.split('@');\n  return `${u}+${n}@${d}`;\n})() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        6208,
+        -112
+      ],
+      "id": "e5594d58-57be-4a31-ae81-1e848ccdbaea",
+      "name": "email_final"
     }
   ],
   "pinData": {
@@ -29977,7 +30137,8 @@
     "availableInMCP": false,
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": "3eeV0S5bC6x3HCMd"
+    "errorWorkflow": "3eeV0S5bC6x3HCMd",
+    "binaryMode": "separate"
   },
   "shared": [
     {
@@ -29991,6 +30152,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-05-04T22:23:55.539Z",
-  "versionId": "44a9e8fb-acaa-4553-b10d-154ef3d43c1d"
+  "updatedAt": "2026-10-29T23:14:13.566Z",
+  "versionId": "24572a50-e458-4629-9dd6-bd027c2c8dc5"
 }
