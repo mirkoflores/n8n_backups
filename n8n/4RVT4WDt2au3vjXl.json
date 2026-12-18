@@ -1,0 +1,393 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Ejecutar manualmente": {
+      "main": [
+        [
+          {
+            "node": "Usuarios a reenviar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Usuarios a reenviar": {
+      "main": [
+        [
+          {
+            "node": "Limitar (prueba)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limitar (prueba)": {
+      "main": [
+        [
+          {
+            "node": "Buscar lead en Kommo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar lead en Kommo": {
+      "main": [
+        [
+          {
+            "node": "Elegir lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Elegir lead": {
+      "main": [
+        [
+          {
+            "node": "¿Tiene lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "¿Tiene lead?": {
+      "main": [
+        [
+          {
+            "node": "Actualizar link en lead",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Sin lead (revisar a mano)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Actualizar link en lead": {
+      "main": [
+        [
+          {
+            "node": "Enviar mensaje (salesbot)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-17T19:22:44.819Z",
+  "id": "4RVT4WDt2au3vjXl",
+  "isArchived": false,
+  "meta": null,
+  "name": "Reenvio masivo de accesos (una vez)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -2704,
+        48
+      ],
+      "id": "f7aa41d3-bff3-4164-a9dd-d3c0f7dd5e2d",
+      "name": "Ejecutar manualmente"
+    },
+    {
+      "parameters": {
+        "authentication": "airtableOAuth2Api",
+        "operation": "search",
+        "base": {
+          "__rl": true,
+          "value": "appBCL3CWLhCwIjnP",
+          "mode": "list",
+          "cachedResultName": "BioEnglish",
+          "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP"
+        },
+        "table": {
+          "__rl": true,
+          "value": "tblDjNe8g5pL5RTE2",
+          "mode": "list",
+          "cachedResultName": "Usuarios",
+          "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblDjNe8g5pL5RTE2"
+        },
+        "filterByFormula": "=AND({Magic link}!=BLANK(), {ID}=\"zubietafernando19@gmail.com\")",
+        "options": {
+          "fields": [
+            "ID",
+            "Nombre completo",
+            "Magic link"
+          ],
+          "view": {
+            "__rl": true,
+            "value": "viwCoBiHqzI14kLZ7",
+            "mode": "list",
+            "cachedResultName": "Reenvío accesos",
+            "cachedResultUrl": "https://airtable.com/appBCL3CWLhCwIjnP/tblDjNe8g5pL5RTE2/viwCoBiHqzI14kLZ7"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [
+        -2480,
+        48
+      ],
+      "id": "7b779819-72f9-498a-bdfc-8ccd5ffec450",
+      "name": "Usuarios a reenviar",
+      "credentials": {
+        "airtableOAuth2Api": {
+          "id": "mylJqD7auLJ9sN2T",
+          "name": "Bioenglish_1"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -2256,
+        48
+      ],
+      "id": "d293c282-cb7d-4985-af83-604e15ddd083",
+      "name": "Limitar (prueba)"
+    },
+    {
+      "parameters": {
+        "url": "https://bioenglish22.kommo.com/api/v4/leads",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "={{ String($json.ID || '').toLowerCase().trim() }}"
+            },
+            {
+              "name": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 3
+            }
+          },
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -2048,
+        48
+      ],
+      "id": "a2acf61e-b9bc-455d-bd54-c0040c8f1cdc",
+      "name": "Buscar lead en Kommo",
+      "alwaysOutputData": true,
+      "credentials": {
+        "oAuth2Api": {
+          "id": "q6wwHvaILtzGGbjE",
+          "name": "Kommo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Une el usuario de Airtable con su lead de Kommo (el que tiene su email EXACTO en el campo 1988420)\nconst u = $('Usuarios a reenviar').item.json;\nconst email = String(u.ID || '').toLowerCase().trim();\nconst status = $json.statusCode;\nconst raw = $json.body !== undefined ? $json.body : $json.data;\nlet body = {};\nif (typeof raw === 'string') { try { body = JSON.parse(raw); } catch (e) { body = {}; } }\nelse if (raw && typeof raw === 'object') { body = raw; }\nconst leads = (body._embedded && body._embedded.leads) || [];\nconst match = leads.filter(l => (l.custom_fields_values || []).some(f =>\n  f.field_id === 1988420 && (f.values || []).some(v => String(v.value || '').toLowerCase().trim() === email)\n));\nmatch.sort((a, b) => (b.updated_at || 0) - (a.updated_at || 0));\nlet estado = 'ok';\nif (status !== 200 && status !== 204) estado = 'error_kommo_' + status;\nelse if (!match.length) estado = 'sin_lead';\nelse if (match.length > 1) estado = 'varios_leads_se_usa_el_mas_reciente';\nreturn {\n  json: {\n    email,\n    nombre: u['Nombre completo'] || '',\n    magic_link: u['Magic link'] || '',\n    lead_id: match.length ? String(match[0].id) : '',\n    leads_encontrados: match.length,\n    estado,\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -1824,
+        48
+      ],
+      "id": "dfe6d130-f837-4289-8314-6518989bd95e",
+      "name": "Elegir lead"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "398ba98d-d374-47ac-9eb8-fa166c1e3d4f",
+              "leftValue": "={{ $json.lead_id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -1600,
+        48
+      ],
+      "id": "0dfc520e-add9-4c90-a358-646b17a3eeab",
+      "name": "¿Tiene lead?"
+    },
+    {
+      "parameters": {
+        "method": "PATCH",
+        "url": "https://bioenglish22.kommo.com/api/v4/leads",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "oAuth2Api",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify([{ id: Number($json.lead_id), custom_fields_values: [{ field_id: 1988463, values: [{ value: $json.magic_link }] }] }]) }}",
+        "options": {
+          "batching": {
+            "batch": {
+              "batchSize": 3
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        -1360,
+        -64
+      ],
+      "id": "681f426a-5eef-43c6-96ff-66328c0c4730",
+      "name": "Actualizar link en lead",
+      "credentials": {
+        "oAuth2Api": {
+          "id": "q6wwHvaILtzGGbjE",
+          "name": "Kommo"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "TmvMLK0DC1e6cY95",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/TmvMLK0DC1e6cY95",
+          "cachedResultName": "enviar_mensaje_kommo"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id_bot": 73376,
+            "tipo": "leads",
+            "id_entity": "={{ Number($('Elegir lead').item.json.lead_id) }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "id_entity",
+              "displayName": "id_entity",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            },
+            {
+              "id": "tipo",
+              "displayName": "tipo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "string",
+              "removed": false
+            },
+            {
+              "id": "id_bot",
+              "displayName": "id_bot",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "canBeUsedToMatch": true,
+              "type": "number",
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.2,
+      "position": [
+        -1120,
+        -64
+      ],
+      "id": "f5882f56-df49-4164-901d-d612fb9e6134",
+      "name": "Enviar mensaje (salesbot)"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        -1360,
+        160
+      ],
+      "id": "ef14cf39-5162-4cac-ac4f-99e59872b925",
+      "name": "Sin lead (revisar a mano)"
+    }
+  ],
+  "pinData": {},
+  "repo_name": "n8n_backups",
+  "repo_owner": "mirkoflores",
+  "repo_path": "n8n",
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-17T19:22:44.819Z",
+      "createdAt": "2026-12-17T19:22:44.819Z",
+      "role": "workflow:owner",
+      "workflowId": "4RVT4WDt2au3vjXl",
+      "projectId": "axO88AWqOW8lB7Vc"
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-17T20:38:07.295Z",
+  "versionId": "ced273c4-4d3a-4a27-b12e-2d17ab97a39c"
+}
