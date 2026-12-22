@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-07-09T15:24:51.659Z",
-    "createdAt": "2026-07-09T15:24:49.950Z",
-    "versionId": "e687072c-d676-41f2-9c11-c0eafd1f68ce",
+    "updatedAt": "2026-12-22T05:39:43.777Z",
+    "createdAt": "2026-12-22T05:31:37.904Z",
+    "versionId": "1ecea136-e4e2-46d0-bd07-5498f3d2b6e3",
     "workflowId": "WigkEeokYfYA5jiO",
     "nodes": [
       {
@@ -102,7 +102,7 @@
         "type": "n8n-nodes-base.airtable",
         "typeVersion": 2.1,
         "position": [
-          1840,
+          2048,
           -512
         ],
         "id": "84b61286-40bd-447e-80f5-033b7aa493c1",
@@ -268,7 +268,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          2608,
+          2816,
           -32
         ],
         "id": "9ec0bb18-6870-408b-84cb-c8aac21ee542",
@@ -316,7 +316,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3,
         "position": [
-          5920,
+          6128,
           -928
         ],
         "id": "d482ab7f-c9ad-4579-8fcc-f2edfe0913e9",
@@ -345,7 +345,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          3040,
+          3248,
           -32
         ],
         "id": "d8b37bfc-2fad-481d-a567-bfd5fdc0d2cf",
@@ -402,7 +402,7 @@
         "type": "n8n-nodes-kommo.kommo",
         "typeVersion": 1,
         "position": [
-          4672,
+          4880,
           -240
         ],
         "id": "5fb87eea-e76f-4987-bf1c-a4e0d7bbe62d",
@@ -419,7 +419,7 @@
         "type": "n8n-nodes-base.wait",
         "typeVersion": 1.1,
         "position": [
-          4896,
+          5104,
           -240
         ],
         "id": "21cb1f7f-49cb-4bfb-abd3-4a767b1fde99",
@@ -586,7 +586,7 @@
         "type": "n8n-nodes-base.switch",
         "typeVersion": 3.4,
         "position": [
-          5120,
+          5328,
           -304
         ],
         "id": "fe9a63c7-f37b-404e-998f-0db0e9ec142f",
@@ -634,7 +634,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3,
         "position": [
-          5920,
+          6128,
           -1120
         ],
         "id": "1668a15e-2565-4ba7-934d-73b5e3762b34",
@@ -663,7 +663,7 @@
         "type": "n8n-nodes-base.discord",
         "typeVersion": 2,
         "position": [
-          6144,
+          6352,
           -1120
         ],
         "id": "0ad98751-7f8b-4ff7-8d09-cb6035ce18c1",
@@ -704,7 +704,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          3776,
+          3984,
           -144
         ],
         "id": "937effc5-d55b-4e41-bb82-647f9266837d",
@@ -745,7 +745,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          4016,
+          4224,
           -32
         ],
         "id": "704a5096-abfc-4bac-8121-def6018e5ad0",
@@ -768,7 +768,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          4448,
+          4656,
           -144
         ],
         "id": "0a267b2b-9daa-4e48-8664-e9f675a6e6c7",
@@ -855,7 +855,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.3,
         "position": [
-          4256,
+          4464,
           -144
         ],
         "id": "e5ced7fb-3a08-4c5a-bef9-592aa6b0809b",
@@ -924,7 +924,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          5472,
+          5680,
           -1024
         ],
         "id": "2c710983-a029-4447-872b-b00631d26014",
@@ -972,7 +972,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3,
         "position": [
-          5920,
+          6128,
           -544
         ],
         "id": "b6778630-11ff-43cb-b64b-386e98c0adef",
@@ -1020,7 +1020,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3,
         "position": [
-          5920,
+          6128,
           -736
         ],
         "id": "6a5fe050-02cf-4e23-8957-da79b5a2a616",
@@ -1049,7 +1049,7 @@
         "type": "n8n-nodes-base.discord",
         "typeVersion": 2,
         "position": [
-          6144,
+          6352,
           -736
         ],
         "id": "9a225705-8b4f-4fa5-8014-7cacc95a4101",
@@ -1125,7 +1125,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          5472,
+          5680,
           -640
         ],
         "id": "14d604f2-54ca-4f34-bc16-1e9076978ed6",
@@ -1173,7 +1173,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3,
         "position": [
-          5920,
+          6128,
           -160
         ],
         "id": "fb04a892-10f5-4269-b116-17194a984389",
@@ -1221,7 +1221,7 @@
         "type": "n8n-nodes-base.httpRequest",
         "typeVersion": 4.3,
         "position": [
-          5920,
+          6128,
           -352
         ],
         "id": "5d344acf-4be4-4666-ac3d-efc8ab0578ef",
@@ -1250,7 +1250,7 @@
         "type": "n8n-nodes-base.discord",
         "typeVersion": 2,
         "position": [
-          6144,
+          6352,
           -352
         ],
         "id": "16b46137-6187-4007-93c8-6e5da6f69aeb",
@@ -1326,7 +1326,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          5472,
+          5680,
           -256
         ],
         "id": "5909ea66-a90e-498a-ab8a-7ebf3e1fc9de",
@@ -1367,7 +1367,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          4016,
+          4224,
           -272
         ],
         "id": "791557b6-5113-41aa-b134-8ae81864350b",
@@ -1418,7 +1418,7 @@
         "type": "n8n-nodes-kommo.kommo",
         "typeVersion": 1,
         "position": [
-          3296,
+          3504,
           -32
         ],
         "id": "b7cad8cf-4681-4a5f-96d7-801c27f1e27e",
@@ -1454,7 +1454,7 @@
         "type": "n8n-nodes-base.airtable",
         "typeVersion": 2.1,
         "position": [
-          2496,
+          2704,
           -512
         ],
         "id": "d223f398-e73b-42c8-b95f-e3a12a9aa329",
@@ -1484,7 +1484,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          2272,
+          2480,
           -512
         ],
         "id": "f95f69f1-1d5f-4c0e-90d4-f43d92343a17",
@@ -1575,7 +1575,7 @@
         "type": "n8n-nodes-base.filter",
         "typeVersion": 2.3,
         "position": [
-          1536,
+          1744,
           -112
         ],
         "id": "b63a8355-67c0-4e5b-89c6-6c9442e6e1e4",
@@ -1586,7 +1586,7 @@
         "type": "n8n-nodes-base.limit",
         "typeVersion": 1,
         "position": [
-          1760,
+          1968,
           -112
         ],
         "id": "fbca6dbb-58ce-453c-95b2-5769a23587b2",
@@ -1619,7 +1619,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          1984,
+          2192,
           -112
         ],
         "id": "d03fb4e8-add6-4f83-ac82-2d16d2787efd",
@@ -1672,7 +1672,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          2352,
+          2560,
           160
         ],
         "id": "5e78f3b8-3154-40ef-84da-a000d79be981",
@@ -1725,7 +1725,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          2352,
+          2560,
           -224
         ],
         "id": "b54ae000-1a58-4b98-a283-1f3489ee7ce0",
@@ -1778,7 +1778,7 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          2352,
+          2560,
           -32
         ],
         "id": "4571803b-4ece-4e49-acb1-60f78184297c",
@@ -1844,7 +1844,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          2832,
+          3040,
           -32
         ],
         "name": "Call Definir ID contacto y lead en Kommo",
@@ -3086,7 +3086,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          3520,
+          3728,
           -32
         ],
         "id": "fd8f94d5-9d81-45cb-bf40-70e7e7ce38e1",
@@ -3122,7 +3122,7 @@
         "type": "n8n-nodes-base.redis",
         "typeVersion": 1,
         "position": [
-          1616,
+          1824,
           -512
         ],
         "id": "2ad7743d-6402-4aa2-a74b-e2b350997d09",
@@ -3143,7 +3143,7 @@
         "type": "n8n-nodes-base.redis",
         "typeVersion": 1,
         "position": [
-          2048,
+          2256,
           -512
         ],
         "id": "3cb4c53e-ede3-4d74-ad19-206274f697ad",
@@ -3164,7 +3164,7 @@
         "type": "n8n-nodes-base.redis",
         "typeVersion": 1,
         "position": [
-          3008,
+          3216,
           -496
         ],
         "id": "25691a76-e5f0-4405-8062-2b73ec98ffcf",
@@ -3280,7 +3280,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          2704,
+          2912,
           -512
         ],
         "id": "76eec9ef-f40e-432b-86db-ce4fdfd57e97",
@@ -3309,7 +3309,7 @@
         "type": "n8n-nodes-base.discord",
         "typeVersion": 2,
         "position": [
-          2992,
+          3200,
           -752
         ],
         "id": "2c49386d-4146-4fb3-be64-55274ed10091",
@@ -3381,7 +3381,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5696,
+          5904,
           -544
         ],
         "name": "Call enviar_mensaje_kommo",
@@ -3446,7 +3446,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5696,
+          5904,
           -736
         ],
         "name": "Call enviar_mensaje_kommo1",
@@ -3511,7 +3511,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5696,
+          5904,
           -928
         ],
         "name": "Call enviar_mensaje_kommo2",
@@ -3576,7 +3576,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5696,
+          5904,
           -1120
         ],
         "name": "Call enviar_mensaje_kommo3",
@@ -3641,7 +3641,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5696,
+          5904,
           -352
         ],
         "name": "Call enviar_mensaje_kommo4",
@@ -3706,7 +3706,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5696,
+          5904,
           -160
         ],
         "name": "Call enviar_mensaje_kommo5",
@@ -3771,7 +3771,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5472,
+          5680,
           48
         ],
         "name": "Call enviar_mensaje_kommo6",
@@ -3836,7 +3836,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5472,
+          5680,
           272
         ],
         "name": "Call enviar_mensaje_kommo7",
@@ -3901,11 +3901,60 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          5472,
+          5680,
           496
         ],
         "name": "Call enviar_mensaje_kommo8",
         "id": "d89d65c9-9dae-4447-8728-3bd9b517ce91"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "loose",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "id": "ec896c8f-fac5-4a65-933b-2ca736eb3f87",
+                "leftValue": "={{ ['', 'Activo', 'Active'].includes(String($json['Status suscripción manual'] ?? '').trim()) && !$json['Recordatorios pausados'] }}",
+                "rightValue": "",
+                "operator": {
+                  "type": "boolean",
+                  "operation": "true",
+                  "singleValue": true
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "looseTypeValidation": true,
+          "options": {}
+        },
+        "type": "n8n-nodes-base.filter",
+        "typeVersion": 2.3,
+        "position": [
+          1600,
+          -512
+        ],
+        "id": "f49d3735-50cf-4f13-a834-1dd631f72936",
+        "name": "No está INACTIVO (manual)"
+      },
+      {
+        "parameters": {
+          "mode": "runOnceForEachItem",
+          "jsCode": "const usd = false; // cuando la plantilla de Kommo no tenga \"s/.\", volver a: $('Clientes').item.json.Moneda === 'USD'\nconst L = $('Limit').item.json;\nconst suf = usd ? ' USD' : '';\nconst p = m => L[`${m} - precio renovación${suf}`];\nconst has = v => v !== undefined && v !== null && v !== '';\nconst r2 = n => Math.round(n * 100) / 100;\nconst fmt = n => (usd ? 'US$' : 's/.') + r2(n);\nconst m1 = p('1 mes');\n\n// Si no hay precio mensual en esa moneda, se deja el mensaje como estaba\nif (!has(m1)) return { json: $json };\n\nconst dto = (meses, v) => Math.round((1 - v / (m1 * meses)) * 100);\nconst linea = (t, v) => `${t}: ${has(v) ? fmt(v) : 'No disponible'}`;\nconst plan = (meses, v) => {\n  if (!has(v)) return 'No disponible*';\n  const d = dto(meses, v);\n  return `${fmt(v)}*${d > 0 ? ` (${d}% dsct.)` : ''} 👉 ${fmt(v / meses)} al mes`;\n};\n\nreturn {\n  json: {\n    ...$json,\n    Precios: [linea('1 mes', m1), linea('2 meses', p('2 meses')), linea('3 meses', p('3 meses')),\n              linea('6 meses', p('6 meses')), linea('12 meses', p('12 meses'))].join('\\n'),\n    Precio_1_mes: m1,\n    Precio_2_meses: plan(2, p('2 meses')),\n    Precio_3_meses: plan(3, p('3 meses')),\n    Precio_6_meses: plan(6, p('6 meses')),\n    Precio_12_meses: plan(12, p('12 meses')),\n  }\n};"
+        },
+        "type": "n8n-nodes-base.code",
+        "typeVersion": 2,
+        "position": [
+          2768,
+          -224
+        ],
+        "id": "1446f80b-e177-4142-9371-fb8c56d5696b",
+        "name": "precios_moneda"
       }
     ],
     "connections": {
@@ -3924,7 +3973,7 @@
         "main": [
           [
             {
-              "node": "Redis",
+              "node": "No está INACTIVO (manual)",
               "type": "main",
               "index": 0
             }
@@ -4314,7 +4363,7 @@
         "main": [
           [
             {
-              "node": "Variables_2",
+              "node": "precios_moneda",
               "type": "main",
               "index": 0
             }
@@ -4551,14 +4600,36 @@
             }
           ]
         ]
+      },
+      "No está INACTIVO (manual)": {
+        "main": [
+          [
+            {
+              "node": "Redis",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "precios_moneda": {
+        "main": [
+          [
+            {
+              "node": "Variables_2",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "authors": "Bioenglish Lat",
-    "name": "Version e687072c",
+    "name": "Version 1ecea136",
     "description": "",
     "autosaved": true
   },
-  "activeVersionId": "e687072c-d676-41f2-9c11-c0eafd1f68ce",
+  "activeVersionId": "1ecea136-e4e2-46d0-bd07-5498f3d2b6e3",
   "connections": {
     "Detalles venta": {
       "main": [
@@ -4575,7 +4646,7 @@
       "main": [
         [
           {
-            "node": "Redis",
+            "node": "No está INACTIVO (manual)",
             "type": "main",
             "index": 0
           }
@@ -4965,7 +5036,7 @@
       "main": [
         [
           {
-            "node": "Variables_2",
+            "node": "precios_moneda",
             "type": "main",
             "index": 0
           }
@@ -5202,6 +5273,28 @@
           }
         ]
       ]
+    },
+    "No está INACTIVO (manual)": {
+      "main": [
+        [
+          {
+            "node": "Redis",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "precios_moneda": {
+      "main": [
+        [
+          {
+            "node": "Variables_2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "createdAt": "2025-12-20T17:06:23.257Z",
@@ -5308,7 +5401,7 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        1840,
+        2048,
         -512
       ],
       "id": "84b61286-40bd-447e-80f5-033b7aa493c1",
@@ -5474,7 +5567,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2608,
+        2816,
         -32
       ],
       "id": "9ec0bb18-6870-408b-84cb-c8aac21ee542",
@@ -5522,7 +5615,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        5920,
+        6128,
         -928
       ],
       "id": "d482ab7f-c9ad-4579-8fcc-f2edfe0913e9",
@@ -5551,7 +5644,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        3040,
+        3248,
         -32
       ],
       "id": "d8b37bfc-2fad-481d-a567-bfd5fdc0d2cf",
@@ -5608,7 +5701,7 @@
       "type": "n8n-nodes-kommo.kommo",
       "typeVersion": 1,
       "position": [
-        4672,
+        4880,
         -240
       ],
       "id": "5fb87eea-e76f-4987-bf1c-a4e0d7bbe62d",
@@ -5625,7 +5718,7 @@
       "type": "n8n-nodes-base.wait",
       "typeVersion": 1.1,
       "position": [
-        4896,
+        5104,
         -240
       ],
       "id": "21cb1f7f-49cb-4bfb-abd3-4a767b1fde99",
@@ -5792,7 +5885,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.4,
       "position": [
-        5120,
+        5328,
         -304
       ],
       "id": "fe9a63c7-f37b-404e-998f-0db0e9ec142f",
@@ -5840,7 +5933,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        5920,
+        6128,
         -1120
       ],
       "id": "1668a15e-2565-4ba7-934d-73b5e3762b34",
@@ -5869,7 +5962,7 @@
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
       "position": [
-        6144,
+        6352,
         -1120
       ],
       "id": "0ad98751-7f8b-4ff7-8d09-cb6035ce18c1",
@@ -5910,7 +6003,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        3776,
+        3984,
         -144
       ],
       "id": "937effc5-d55b-4e41-bb82-647f9266837d",
@@ -5951,7 +6044,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4016,
+        4224,
         -32
       ],
       "id": "704a5096-abfc-4bac-8121-def6018e5ad0",
@@ -5974,7 +6067,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4448,
+        4656,
         -144
       ],
       "id": "0a267b2b-9daa-4e48-8664-e9f675a6e6c7",
@@ -6061,7 +6154,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        4256,
+        4464,
         -144
       ],
       "id": "e5ced7fb-3a08-4c5a-bef9-592aa6b0809b",
@@ -6130,7 +6223,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        5472,
+        5680,
         -1024
       ],
       "id": "2c710983-a029-4447-872b-b00631d26014",
@@ -6178,7 +6271,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        5920,
+        6128,
         -544
       ],
       "id": "b6778630-11ff-43cb-b64b-386e98c0adef",
@@ -6226,7 +6319,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        5920,
+        6128,
         -736
       ],
       "id": "6a5fe050-02cf-4e23-8957-da79b5a2a616",
@@ -6255,7 +6348,7 @@
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
       "position": [
-        6144,
+        6352,
         -736
       ],
       "id": "9a225705-8b4f-4fa5-8014-7cacc95a4101",
@@ -6331,7 +6424,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        5472,
+        5680,
         -640
       ],
       "id": "14d604f2-54ca-4f34-bc16-1e9076978ed6",
@@ -6379,7 +6472,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        5920,
+        6128,
         -160
       ],
       "id": "fb04a892-10f5-4269-b116-17194a984389",
@@ -6427,7 +6520,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        5920,
+        6128,
         -352
       ],
       "id": "5d344acf-4be4-4666-ac3d-efc8ab0578ef",
@@ -6456,7 +6549,7 @@
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
       "position": [
-        6144,
+        6352,
         -352
       ],
       "id": "16b46137-6187-4007-93c8-6e5da6f69aeb",
@@ -6532,7 +6625,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        5472,
+        5680,
         -256
       ],
       "id": "5909ea66-a90e-498a-ab8a-7ebf3e1fc9de",
@@ -6573,7 +6666,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        4016,
+        4224,
         -272
       ],
       "id": "791557b6-5113-41aa-b134-8ae81864350b",
@@ -6624,7 +6717,7 @@
       "type": "n8n-nodes-kommo.kommo",
       "typeVersion": 1,
       "position": [
-        3296,
+        3504,
         -32
       ],
       "id": "b7cad8cf-4681-4a5f-96d7-801c27f1e27e",
@@ -6660,7 +6753,7 @@
       "type": "n8n-nodes-base.airtable",
       "typeVersion": 2.1,
       "position": [
-        2496,
+        2704,
         -512
       ],
       "id": "d223f398-e73b-42c8-b95f-e3a12a9aa329",
@@ -6690,7 +6783,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2272,
+        2480,
         -512
       ],
       "id": "f95f69f1-1d5f-4c0e-90d4-f43d92343a17",
@@ -6781,7 +6874,7 @@
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2.3,
       "position": [
-        1536,
+        1744,
         -112
       ],
       "id": "b63a8355-67c0-4e5b-89c6-6c9442e6e1e4",
@@ -6792,7 +6885,7 @@
       "type": "n8n-nodes-base.limit",
       "typeVersion": 1,
       "position": [
-        1760,
+        1968,
         -112
       ],
       "id": "fbca6dbb-58ce-453c-95b2-5769a23587b2",
@@ -6825,7 +6918,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1984,
+        2192,
         -112
       ],
       "id": "d03fb4e8-add6-4f83-ac82-2d16d2787efd",
@@ -6878,7 +6971,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2352,
+        2560,
         160
       ],
       "id": "5e78f3b8-3154-40ef-84da-a000d79be981",
@@ -6931,7 +7024,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2352,
+        2560,
         -224
       ],
       "id": "b54ae000-1a58-4b98-a283-1f3489ee7ce0",
@@ -6984,7 +7077,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        2352,
+        2560,
         -32
       ],
       "id": "4571803b-4ece-4e49-acb1-60f78184297c",
@@ -7050,7 +7143,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        2832,
+        3040,
         -32
       ],
       "name": "Call Definir ID contacto y lead en Kommo",
@@ -8292,7 +8385,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        3520,
+        3728,
         -32
       ],
       "id": "fd8f94d5-9d81-45cb-bf40-70e7e7ce38e1",
@@ -8328,7 +8421,7 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        1616,
+        1824,
         -512
       ],
       "id": "2ad7743d-6402-4aa2-a74b-e2b350997d09",
@@ -8349,7 +8442,7 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        2048,
+        2256,
         -512
       ],
       "id": "3cb4c53e-ede3-4d74-ad19-206274f697ad",
@@ -8370,7 +8463,7 @@
       "type": "n8n-nodes-base.redis",
       "typeVersion": 1,
       "position": [
-        3008,
+        3216,
         -496
       ],
       "id": "25691a76-e5f0-4405-8062-2b73ec98ffcf",
@@ -8486,7 +8579,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        2704,
+        2912,
         -512
       ],
       "id": "76eec9ef-f40e-432b-86db-ce4fdfd57e97",
@@ -8515,7 +8608,7 @@
       "type": "n8n-nodes-base.discord",
       "typeVersion": 2,
       "position": [
-        2992,
+        3200,
         -752
       ],
       "id": "2c49386d-4146-4fb3-be64-55274ed10091",
@@ -8587,7 +8680,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5696,
+        5904,
         -544
       ],
       "name": "Call enviar_mensaje_kommo",
@@ -8652,7 +8745,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5696,
+        5904,
         -736
       ],
       "name": "Call enviar_mensaje_kommo1",
@@ -8717,7 +8810,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5696,
+        5904,
         -928
       ],
       "name": "Call enviar_mensaje_kommo2",
@@ -8782,7 +8875,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5696,
+        5904,
         -1120
       ],
       "name": "Call enviar_mensaje_kommo3",
@@ -8847,7 +8940,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5696,
+        5904,
         -352
       ],
       "name": "Call enviar_mensaje_kommo4",
@@ -8912,7 +9005,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5696,
+        5904,
         -160
       ],
       "name": "Call enviar_mensaje_kommo5",
@@ -8977,7 +9070,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5472,
+        5680,
         48
       ],
       "name": "Call enviar_mensaje_kommo6",
@@ -9042,7 +9135,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5472,
+        5680,
         272
       ],
       "name": "Call enviar_mensaje_kommo7",
@@ -9107,11 +9200,60 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        5472,
+        5680,
         496
       ],
       "name": "Call enviar_mensaje_kommo8",
       "id": "d89d65c9-9dae-4447-8728-3bd9b517ce91"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "ec896c8f-fac5-4a65-933b-2ca736eb3f87",
+              "leftValue": "={{ ['', 'Activo', 'Active'].includes(String($json['Status suscripción manual'] ?? '').trim()) && !$json['Recordatorios pausados'] }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [
+        1600,
+        -512
+      ],
+      "id": "f49d3735-50cf-4f13-a834-1dd631f72936",
+      "name": "No está INACTIVO (manual)"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const usd = false; // cuando la plantilla de Kommo no tenga \"s/.\", volver a: $('Clientes').item.json.Moneda === 'USD'\nconst L = $('Limit').item.json;\nconst suf = usd ? ' USD' : '';\nconst p = m => L[`${m} - precio renovación${suf}`];\nconst has = v => v !== undefined && v !== null && v !== '';\nconst r2 = n => Math.round(n * 100) / 100;\nconst fmt = n => (usd ? 'US$' : 's/.') + r2(n);\nconst m1 = p('1 mes');\n\n// Si no hay precio mensual en esa moneda, se deja el mensaje como estaba\nif (!has(m1)) return { json: $json };\n\nconst dto = (meses, v) => Math.round((1 - v / (m1 * meses)) * 100);\nconst linea = (t, v) => `${t}: ${has(v) ? fmt(v) : 'No disponible'}`;\nconst plan = (meses, v) => {\n  if (!has(v)) return 'No disponible*';\n  const d = dto(meses, v);\n  return `${fmt(v)}*${d > 0 ? ` (${d}% dsct.)` : ''} 👉 ${fmt(v / meses)} al mes`;\n};\n\nreturn {\n  json: {\n    ...$json,\n    Precios: [linea('1 mes', m1), linea('2 meses', p('2 meses')), linea('3 meses', p('3 meses')),\n              linea('6 meses', p('6 meses')), linea('12 meses', p('12 meses'))].join('\\n'),\n    Precio_1_mes: m1,\n    Precio_2_meses: plan(2, p('2 meses')),\n    Precio_3_meses: plan(3, p('3 meses')),\n    Precio_6_meses: plan(6, p('6 meses')),\n    Precio_12_meses: plan(12, p('12 meses')),\n  }\n};"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2768,
+        -224
+      ],
+      "id": "1446f80b-e177-4142-9371-fb8c56d5696b",
+      "name": "precios_moneda"
     }
   ],
   "pinData": {
@@ -9121,26 +9263,26 @@
           "headers": {
             "host": "primary-production-55a73.up.railway.app",
             "user-agent": "Mozilla/5.0 (compatible; AirtableScripting; +https://airtable.com/developers/scripting;)",
-            "content-length": "54",
+            "content-length": "53",
             "accept": "*/*",
             "accept-encoding": "gzip,deflate",
             "content-type": "application/json",
-            "x-airtable-source": "appBCL3CWLhCwIjnP/wfl4ygSrKPrZ2i0mR",
-            "x-forwarded-for": "13.221.240.112, 152.233.47.66",
+            "x-airtable-source": "appBCL3CWLhCwIjnP/wfla0ErPJisLonnYg",
+            "x-forwarded-for": "100.55.34.10, 152.233.47.67",
             "x-forwarded-host": "primary-production-55a73.up.railway.app",
             "x-forwarded-proto": "https",
             "x-railway-edge": "jfk1",
-            "x-railway-request-id": "B0vFDXUmT5edZGSzlt7tkg",
-            "x-real-ip": "13.221.240.112",
-            "x-request-start": "1783573352235"
+            "x-railway-request-id": "31Y2U574TO61FRBrg4a9AQ",
+            "x-real-ip": "100.55.34.10",
+            "x-request-start": "1797570106583"
           },
           "params": {},
           "query": {
             "tipo": "chatbot_cobranzas"
           },
           "body": {
-            "recordId": "recfF5dEEoycUbV08",
-            "Tipo": "3_dias_antes"
+            "recordId": "recXjzLIMEEPo5SBT",
+            "Tipo": "1_dia_antes"
           },
           "webhookUrl": "https://primary-production-55a73.up.railway.app/webhook/9835affc-72a4-47ea-8968-aecdccf2b771",
           "executionMode": "production"
@@ -9174,6 +9316,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-10-15T13:06:28.847Z",
-  "versionId": "e687072c-d676-41f2-9c11-c0eafd1f68ce"
+  "updatedAt": "2026-12-22T05:31:37.899Z",
+  "versionId": "1ecea136-e4e2-46d0-bd07-5498f3d2b6e3"
 }
