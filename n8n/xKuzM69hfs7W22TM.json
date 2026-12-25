@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-07-09T15:41:52.020Z",
-    "createdAt": "2026-07-09T15:41:50.213Z",
-    "versionId": "977e75da-b565-445d-ade9-cec83025ab69",
+    "updatedAt": "2026-12-24T08:56:58.497Z",
+    "createdAt": "2026-12-24T08:35:57.743Z",
+    "versionId": "c61aed89-2f28-4e95-947b-0a589ca197b9",
     "workflowId": "xKuzM69hfs7W22TM",
     "nodes": [
       {
@@ -1067,7 +1067,7 @@
               {
                 "id": "8c85f152-fe23-492f-8ba9-f4177bb2ec14",
                 "name": "id_portal",
-                "value": "={{ $if(\n$('buscar registro - usuario').item.json.Portal.length > 0 , \n$('buscar registro - usuario').item.json.Portal.join() + \", \" + $json.id ,\n$json.id\n)\n}}",
+                "value": "={{ [...($('buscar registro - usuario').item.json.Portal ?? []), $json.id].join(', ') }}",
                 "type": "string"
               }
             ]
@@ -4218,11 +4218,11 @@
       }
     },
     "authors": "Bioenglish Lat",
-    "name": "Version 977e75da",
+    "name": "Version c61aed89",
     "description": "",
-    "autosaved": false
+    "autosaved": true
   },
-  "activeVersionId": "977e75da-b565-445d-ade9-cec83025ab69",
+  "activeVersionId": "c61aed89-2f28-4e95-947b-0a589ca197b9",
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -5749,7 +5749,7 @@
             {
               "id": "8c85f152-fe23-492f-8ba9-f4177bb2ec14",
               "name": "id_portal",
-              "value": "={{ $if(\n$('buscar registro - usuario').item.json.Portal.length > 0 , \n$('buscar registro - usuario').item.json.Portal.join() + \", \" + $json.id ,\n$json.id\n)\n}}",
+              "value": "={{ [...($('buscar registro - usuario').item.json.Portal ?? []), $json.id].join(', ') }}",
               "type": "string"
             }
           ]
@@ -8442,47 +8442,7 @@
       "id": "8ebf99ab-89c2-42bc-88e4-a7aa8deabc1d"
     }
   ],
-  "pinData": {
-    "magich_link1": [
-      {
-        "json": {
-          "magich_link": "https://www.bioenglish.lat/magic-authentication?magic-token=a6488c372dea4ce5b06e14edc9b8fdf7"
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
-    ],
-    "When Executed by Another Workflow": [
-      {
-        "json": {
-          "numero_completo_estudiante": "+51987786149",
-          "numero_completo_apoderado": "+51962095372",
-          "email_estudiante": "yolandaperezmos@gmail.com",
-          "email_apoderado": "yolandaperezmos@gmail.com",
-          "nombre_estudiante": "GABRIEL JOSE SALVADOR PEREZ ",
-          "nombre_apoderado": "YOLANDA DINA PEREZ MOSCOSO ",
-          "monto_depositado": 260,
-          "tipo_de_moneda": "soles peruanos",
-          "pais_estudiante": "Perú",
-          "id_grupo": "rec6CclsUa2EwHPA3",
-          "tipo_estudiante": "Para mi hijo/hija",
-          "dni_apoderado": 10677483,
-          "pais_apoderado": "",
-          "nivel_inglés_apoderado": "Básico",
-          "id_contacto_apoderado_airtable": "recIGwedQ1crOxC8U",
-          "id_contacto_estudiante_airtable": "recUpIznZPhUvMaaB",
-          "id_cliente_airtable": "recMbpYhL1mtyq40M",
-          "id_preventa_airtable": "rec5jj4ZEnsSJMuD5",
-          "id_detalles_venta_airtable": "recMTebuMbOBbeedr",
-          "id_grupo_ultimo_creado": "recC0xacKtGyuUkn7"
-        },
-        "pairedItem": {
-          "item": 0
-        }
-      }
-    ]
-  },
+  "pinData": {},
   "repo_name": "n8n_backups",
   "repo_owner": "mirkoflores",
   "repo_path": "n8n",
@@ -8506,6 +8466,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-07-09T15:41:50.216Z",
-  "versionId": "977e75da-b565-445d-ade9-cec83025ab69"
+  "updatedAt": "2026-12-24T08:56:54.079Z",
+  "versionId": "c61aed89-2f28-4e95-947b-0a589ca197b9"
 }
