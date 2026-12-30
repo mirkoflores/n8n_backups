@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-05-04T22:26:05.754Z",
-    "createdAt": "2026-05-04T22:26:04.238Z",
-    "versionId": "d670ed05-6e03-4421-8d92-31c356e87fee",
+    "updatedAt": "2026-12-29T09:52:56.560Z",
+    "createdAt": "2026-12-29T09:52:53.614Z",
+    "versionId": "b5e5f72b-7c69-40e1-a124-22e3bec15760",
     "workflowId": "efFbgE1bYCOEbonn",
     "nodes": [
       {
@@ -154,34 +154,6 @@
             "name": "Bioenglish_1"
           }
         }
-      },
-      {
-        "parameters": {
-          "formFields": {
-            "values": [
-              {
-                "fieldType": "radio",
-                "fieldOptions": {
-                  "values": [
-                    {}
-                  ]
-                }
-              }
-            ]
-          },
-          "options": {
-            "formTitle": "Datos del apoderado"
-          }
-        },
-        "type": "n8n-nodes-base.form",
-        "typeVersion": 2.4,
-        "position": [
-          1264,
-          -528
-        ],
-        "id": "2addfaf2-b95b-4f01-9228-397bec6d5e01",
-        "name": "info estudiante1",
-        "webhookId": "c4d2aac6-01be-495b-a27e-3c03ed4cb389"
       },
       {
         "parameters": {
@@ -351,7 +323,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.2,
         "position": [
-          1152,
+          1072,
           -128
         ],
         "name": "Call Paises - form de inscripcion1",
@@ -1045,7 +1017,7 @@
         "type": "n8n-nodes-base.executeWorkflow",
         "typeVersion": 1.3,
         "position": [
-          912,
+          864,
           -128
         ],
         "id": "0280c31f-2e3a-4c5f-94b8-dc744118e277",
@@ -1079,7 +1051,7 @@
         "type": "n8n-nodes-base.if",
         "typeVersion": 2.3,
         "position": [
-          1376,
+          1264,
           -128
         ],
         "id": "580f8924-71ab-45fc-91f6-05db3927b6b9",
@@ -1096,8 +1068,8 @@
         "type": "n8n-nodes-base.form",
         "typeVersion": 2.4,
         "position": [
-          1680,
-          -256
+          1840,
+          -352
         ],
         "id": "6871adaa-33a7-408c-8012-3549091ee0e1",
         "name": "info estudiante3",
@@ -1162,8 +1134,8 @@
         "type": "n8n-nodes-base.set",
         "typeVersion": 3.4,
         "position": [
-          1888,
-          -256
+          2096,
+          -352
         ],
         "id": "2a7a27f3-4f41-49e9-b917-ecf7eea860b3",
         "name": "info_estudiante"
@@ -1282,6 +1254,58 @@
             "name": "Redis_1"
           }
         }
+      },
+      {
+        "parameters": {
+          "defineForm": "json",
+          "jsonOutput": "=[\n  {\n    \"fieldLabel\": \"¿A quién va a inscribir?\",\n    \"fieldType\": \"dropdown\",\n    \"fieldOptions\": { \"values\": [\n      { \"option\": {{ JSON.stringify($('verificar si existe estudiante').item.json.nombre_estudiante.trim()) }} },\n      { \"option\": \"Es otro estudiante\" }\n    ] },\n    \"requiredField\": true\n  }\n]",
+          "options": {
+            "formTitle": "Este correo ya tiene un estudiante registrado"
+          }
+        },
+        "type": "n8n-nodes-base.form",
+        "typeVersion": 2.4,
+        "position": [
+          1472,
+          -336
+        ],
+        "id": "2e257c39-c902-4fcd-aff5-ecf0d3df1627",
+        "name": "a quien inscribe",
+        "webhookId": "7d1e4a52-3c86-4f0b-a9d7-51be60c2f302"
+      },
+      {
+        "parameters": {
+          "conditions": {
+            "options": {
+              "caseSensitive": true,
+              "leftValue": "",
+              "typeValidation": "strict",
+              "version": 3
+            },
+            "conditions": [
+              {
+                "id": "c41f7e90-26ab-4d13-b8f5-90e7d3a64b03",
+                "leftValue": "={{ $json['¿A quién va a inscribir?'] }}",
+                "rightValue": "Es otro estudiante",
+                "operator": {
+                  "type": "string",
+                  "operation": "equals",
+                  "name": "filter.operator.equals"
+                }
+              }
+            ],
+            "combinator": "and"
+          },
+          "options": {}
+        },
+        "type": "n8n-nodes-base.if",
+        "typeVersion": 2.3,
+        "position": [
+          1632,
+          -336
+        ],
+        "id": "959a826e-bc3c-47cc-a3dc-2836c14104a0",
+        "name": "es otro estudiante?"
       }
     ],
     "connections": {
@@ -1578,7 +1602,7 @@
         "main": [
           [
             {
-              "node": "info estudiante3",
+              "node": "a quien inscribe",
               "type": "main",
               "index": 0
             }
@@ -1657,14 +1681,43 @@
             }
           ]
         ]
+      },
+      "a quien inscribe": {
+        "main": [
+          [
+            {
+              "node": "es otro estudiante?",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
+      },
+      "es otro estudiante?": {
+        "main": [
+          [
+            {
+              "node": "info estudiante",
+              "type": "main",
+              "index": 0
+            }
+          ],
+          [
+            {
+              "node": "info estudiante3",
+              "type": "main",
+              "index": 0
+            }
+          ]
+        ]
       }
     },
     "authors": "Bioenglish Lat",
-    "name": "Version d670ed05",
+    "name": "Version b5e5f72b",
     "description": "",
-    "autosaved": false
+    "autosaved": true
   },
-  "activeVersionId": "d670ed05-6e03-4421-8d92-31c356e87fee",
+  "activeVersionId": "b5e5f72b-7c69-40e1-a124-22e3bec15760",
   "connections": {
     "On form submission": {
       "main": [
@@ -1959,7 +2012,7 @@
       "main": [
         [
           {
-            "node": "info estudiante3",
+            "node": "a quien inscribe",
             "type": "main",
             "index": 0
           }
@@ -2033,6 +2086,35 @@
         [
           {
             "node": "formato",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "a quien inscribe": {
+      "main": [
+        [
+          {
+            "node": "es otro estudiante?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "es otro estudiante?": {
+      "main": [
+        [
+          {
+            "node": "info estudiante",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "info estudiante3",
             "type": "main",
             "index": 0
           }
@@ -2196,34 +2278,6 @@
           "name": "Bioenglish_1"
         }
       }
-    },
-    {
-      "parameters": {
-        "formFields": {
-          "values": [
-            {
-              "fieldType": "radio",
-              "fieldOptions": {
-                "values": [
-                  {}
-                ]
-              }
-            }
-          ]
-        },
-        "options": {
-          "formTitle": "Datos del apoderado"
-        }
-      },
-      "type": "n8n-nodes-base.form",
-      "typeVersion": 2.4,
-      "position": [
-        1264,
-        -528
-      ],
-      "id": "2addfaf2-b95b-4f01-9228-397bec6d5e01",
-      "name": "info estudiante1",
-      "webhookId": "c4d2aac6-01be-495b-a27e-3c03ed4cb389"
     },
     {
       "parameters": {
@@ -2393,7 +2447,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.2,
       "position": [
-        1152,
+        1072,
         -128
       ],
       "name": "Call Paises - form de inscripcion1",
@@ -3087,7 +3141,7 @@
       "type": "n8n-nodes-base.executeWorkflow",
       "typeVersion": 1.3,
       "position": [
-        912,
+        864,
         -128
       ],
       "id": "0280c31f-2e3a-4c5f-94b8-dc744118e277",
@@ -3121,7 +3175,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.3,
       "position": [
-        1376,
+        1264,
         -128
       ],
       "id": "580f8924-71ab-45fc-91f6-05db3927b6b9",
@@ -3138,8 +3192,8 @@
       "type": "n8n-nodes-base.form",
       "typeVersion": 2.4,
       "position": [
-        1680,
-        -256
+        1840,
+        -352
       ],
       "id": "6871adaa-33a7-408c-8012-3549091ee0e1",
       "name": "info estudiante3",
@@ -3204,8 +3258,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.4,
       "position": [
-        1888,
-        -256
+        2096,
+        -352
       ],
       "id": "2a7a27f3-4f41-49e9-b917-ecf7eea860b3",
       "name": "info_estudiante"
@@ -3324,6 +3378,58 @@
           "name": "Redis_1"
         }
       }
+    },
+    {
+      "parameters": {
+        "defineForm": "json",
+        "jsonOutput": "=[\n  {\n    \"fieldLabel\": \"¿A quién va a inscribir?\",\n    \"fieldType\": \"dropdown\",\n    \"fieldOptions\": { \"values\": [\n      { \"option\": {{ JSON.stringify($('verificar si existe estudiante').item.json.nombre_estudiante.trim()) }} },\n      { \"option\": \"Es otro estudiante\" }\n    ] },\n    \"requiredField\": true\n  }\n]",
+        "options": {
+          "formTitle": "Este correo ya tiene un estudiante registrado"
+        }
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.4,
+      "position": [
+        1472,
+        -336
+      ],
+      "id": "2e257c39-c902-4fcd-aff5-ecf0d3df1627",
+      "name": "a quien inscribe",
+      "webhookId": "7d1e4a52-3c86-4f0b-a9d7-51be60c2f302"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "c41f7e90-26ab-4d13-b8f5-90e7d3a64b03",
+              "leftValue": "={{ $json['¿A quién va a inscribir?'] }}",
+              "rightValue": "Es otro estudiante",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1632,
+        -336
+      ],
+      "id": "959a826e-bc3c-47cc-a3dc-2836c14104a0",
+      "name": "es otro estudiante?"
     }
   ],
   "pinData": {
@@ -3363,7 +3469,8 @@
     "availableInMCP": false,
     "timeSavedMode": "fixed",
     "callerPolicy": "workflowsFromSameOwner",
-    "errorWorkflow": "3eeV0S5bC6x3HCMd"
+    "errorWorkflow": "3eeV0S5bC6x3HCMd",
+    "binaryMode": "separate"
   },
   "shared": [
     {
@@ -3377,6 +3484,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-05-04T22:26:04.235Z",
-  "versionId": "d670ed05-6e03-4421-8d92-31c356e87fee"
+  "updatedAt": "2026-12-29T09:52:53.610Z",
+  "versionId": "b5e5f72b-7c69-40e1-a124-22e3bec15760"
 }
