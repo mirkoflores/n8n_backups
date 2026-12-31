@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-12-24T08:56:58.497Z",
-    "createdAt": "2026-12-24T08:35:57.743Z",
-    "versionId": "c61aed89-2f28-4e95-947b-0a589ca197b9",
+    "updatedAt": "2026-12-30T08:25:48.113Z",
+    "createdAt": "2026-12-30T08:25:28.012Z",
+    "versionId": "e0595252-0285-471b-8b9e-9349850e41df",
     "workflowId": "xKuzM69hfs7W22TM",
     "nodes": [
       {
@@ -349,7 +349,7 @@
                     },
                     {
                       "data": "{\"id\":1988354,\"type\":\"text\"}",
-                      "value": "={{ $('variables_2').item.json.nombre_grupo }}"
+                      "value": "={{ $('variables_2').item.json.nombre_grupo }} ({{ $('variables_1').item.json.nombre_a_dar_accesos.trim().replace(/\\s+/g, ' ') }})"
                     },
                     {
                       "data": "{\"id\":1988463,\"type\":\"text\"}",
@@ -534,7 +534,7 @@
                     },
                     {
                       "data": "{\"id\":1988354,\"type\":\"text\"}",
-                      "value": "={{ $('variables_2').item.json.nombre_grupo }}"
+                      "value": "={{ $('variables_2').item.json.nombre_grupo }} ({{ $('variables_1').item.json.nombre_a_dar_accesos.trim().replace(/\\s+/g, ' ') }})"
                     },
                     {
                       "data": "{\"id\":1988463,\"type\":\"text\"}",
@@ -4218,11 +4218,11 @@
       }
     },
     "authors": "Bioenglish Lat",
-    "name": "Version c61aed89",
+    "name": "Version e0595252",
     "description": "",
     "autosaved": true
   },
-  "activeVersionId": "c61aed89-2f28-4e95-947b-0a589ca197b9",
+  "activeVersionId": "e0595252-0285-471b-8b9e-9349850e41df",
   "connections": {
     "When Executed by Another Workflow": {
       "main": [
@@ -5031,7 +5031,7 @@
                   },
                   {
                     "data": "{\"id\":1988354,\"type\":\"text\"}",
-                    "value": "={{ $('variables_2').item.json.nombre_grupo }}"
+                    "value": "={{ $('variables_2').item.json.nombre_grupo }} ({{ $('variables_1').item.json.nombre_a_dar_accesos.trim().replace(/\\s+/g, ' ') }})"
                   },
                   {
                     "data": "{\"id\":1988463,\"type\":\"text\"}",
@@ -5216,7 +5216,7 @@
                   },
                   {
                     "data": "{\"id\":1988354,\"type\":\"text\"}",
-                    "value": "={{ $('variables_2').item.json.nombre_grupo }}"
+                    "value": "={{ $('variables_2').item.json.nombre_grupo }} ({{ $('variables_1').item.json.nombre_a_dar_accesos.trim().replace(/\\s+/g, ' ') }})"
                   },
                   {
                     "data": "{\"id\":1988463,\"type\":\"text\"}",
@@ -8466,6 +8466,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-12-29T10:12:49.163Z",
-  "versionId": "c61aed89-2f28-4e95-947b-0a589ca197b9"
+  "updatedAt": "2026-12-30T18:56:09.588Z",
+  "versionId": "e0595252-0285-471b-8b9e-9349850e41df"
 }
