@@ -1,9 +1,9 @@
 {
   "active": true,
   "activeVersion": {
-    "updatedAt": "2026-12-22T05:39:43.777Z",
-    "createdAt": "2026-12-22T05:31:37.904Z",
-    "versionId": "1ecea136-e4e2-46d0-bd07-5498f3d2b6e3",
+    "updatedAt": "2026-12-30T09:48:42.539Z",
+    "createdAt": "2026-12-30T09:47:56.798Z",
+    "versionId": "36537df4-b83d-4d6b-b180-25243f01f26e",
     "workflowId": "WigkEeokYfYA5jiO",
     "nodes": [
       {
@@ -3945,7 +3945,7 @@
       {
         "parameters": {
           "mode": "runOnceForEachItem",
-          "jsCode": "const usd = false; // cuando la plantilla de Kommo no tenga \"s/.\", volver a: $('Clientes').item.json.Moneda === 'USD'\nconst L = $('Limit').item.json;\nconst suf = usd ? ' USD' : '';\nconst p = m => L[`${m} - precio renovación${suf}`];\nconst has = v => v !== undefined && v !== null && v !== '';\nconst r2 = n => Math.round(n * 100) / 100;\nconst fmt = n => (usd ? 'US$' : 's/.') + r2(n);\nconst m1 = p('1 mes');\n\n// Si no hay precio mensual en esa moneda, se deja el mensaje como estaba\nif (!has(m1)) return { json: $json };\n\nconst dto = (meses, v) => Math.round((1 - v / (m1 * meses)) * 100);\nconst linea = (t, v) => `${t}: ${has(v) ? fmt(v) : 'No disponible'}`;\nconst plan = (meses, v) => {\n  if (!has(v)) return 'No disponible*';\n  const d = dto(meses, v);\n  return `${fmt(v)}*${d > 0 ? ` (${d}% dsct.)` : ''} 👉 ${fmt(v / meses)} al mes`;\n};\n\nreturn {\n  json: {\n    ...$json,\n    Precios: [linea('1 mes', m1), linea('2 meses', p('2 meses')), linea('3 meses', p('3 meses')),\n              linea('6 meses', p('6 meses')), linea('12 meses', p('12 meses'))].join('\\n'),\n    Precio_1_mes: m1,\n    Precio_2_meses: plan(2, p('2 meses')),\n    Precio_3_meses: plan(3, p('3 meses')),\n    Precio_6_meses: plan(6, p('6 meses')),\n    Precio_12_meses: plan(12, p('12 meses')),\n  }\n};"
+          "jsCode": "const L = $('Limit').item.json;\nconst has = v => v !== undefined && v !== null && v !== '';\n// Extranjero con precio en dólares cargado: US$. Todos los demás: soles\nconst usd = $('Clientes').item.json.Moneda === 'USD' && has(L['1 mes - precio renovación USD']);\nconst suf = usd ? ' USD' : '';\nconst p = m => L[`${m} - precio renovación${suf}`];\nconst r2 = n => Math.round(n * 100) / 100;\nconst fmt = n => (usd ? 'US$' : 's/.') + r2(n);\nconst m1 = p('1 mes');\n\n// Si no hay precio mensual, se deja el mensaje como estaba\nif (!has(m1)) return { json: $json };\n\nconst dto = (meses, v) => Math.round((1 - v / (m1 * meses)) * 100);\nconst linea = (t, v) => `${t}: ${has(v) ? fmt(v) : 'No disponible'}`;\nconst plan = (meses, v) => {\n  if (!has(v)) return 'No disponible*';\n  const d = dto(meses, v);\n  return `${fmt(v)}*${d > 0 ? ` (${d}% dsct.)` : ''} 👉 ${fmt(v / meses)} al mes`;\n};\n\nreturn {\n  json: {\n    ...$json,\n    Precios: [linea('1 mes', m1), linea('2 meses', p('2 meses')), linea('3 meses', p('3 meses')),\n              linea('6 meses', p('6 meses')), linea('12 meses', p('12 meses'))].join('\\n'),\n    Precio_1_mes: fmt(m1),\n    Precio_2_meses: plan(2, p('2 meses')),\n    Precio_3_meses: plan(3, p('3 meses')),\n    Precio_6_meses: plan(6, p('6 meses')),\n    Precio_12_meses: plan(12, p('12 meses')),\n  }\n};"
         },
         "type": "n8n-nodes-base.code",
         "typeVersion": 2,
@@ -4625,11 +4625,11 @@
       }
     },
     "authors": "Bioenglish Lat",
-    "name": "Version 1ecea136",
+    "name": "Version 36537df4",
     "description": "",
     "autosaved": true
   },
-  "activeVersionId": "1ecea136-e4e2-46d0-bd07-5498f3d2b6e3",
+  "activeVersionId": "36537df4-b83d-4d6b-b180-25243f01f26e",
   "connections": {
     "Detalles venta": {
       "main": [
@@ -9244,7 +9244,7 @@
     {
       "parameters": {
         "mode": "runOnceForEachItem",
-        "jsCode": "const usd = false; // cuando la plantilla de Kommo no tenga \"s/.\", volver a: $('Clientes').item.json.Moneda === 'USD'\nconst L = $('Limit').item.json;\nconst suf = usd ? ' USD' : '';\nconst p = m => L[`${m} - precio renovación${suf}`];\nconst has = v => v !== undefined && v !== null && v !== '';\nconst r2 = n => Math.round(n * 100) / 100;\nconst fmt = n => (usd ? 'US$' : 's/.') + r2(n);\nconst m1 = p('1 mes');\n\n// Si no hay precio mensual en esa moneda, se deja el mensaje como estaba\nif (!has(m1)) return { json: $json };\n\nconst dto = (meses, v) => Math.round((1 - v / (m1 * meses)) * 100);\nconst linea = (t, v) => `${t}: ${has(v) ? fmt(v) : 'No disponible'}`;\nconst plan = (meses, v) => {\n  if (!has(v)) return 'No disponible*';\n  const d = dto(meses, v);\n  return `${fmt(v)}*${d > 0 ? ` (${d}% dsct.)` : ''} 👉 ${fmt(v / meses)} al mes`;\n};\n\nreturn {\n  json: {\n    ...$json,\n    Precios: [linea('1 mes', m1), linea('2 meses', p('2 meses')), linea('3 meses', p('3 meses')),\n              linea('6 meses', p('6 meses')), linea('12 meses', p('12 meses'))].join('\\n'),\n    Precio_1_mes: m1,\n    Precio_2_meses: plan(2, p('2 meses')),\n    Precio_3_meses: plan(3, p('3 meses')),\n    Precio_6_meses: plan(6, p('6 meses')),\n    Precio_12_meses: plan(12, p('12 meses')),\n  }\n};"
+        "jsCode": "const L = $('Limit').item.json;\nconst has = v => v !== undefined && v !== null && v !== '';\n// Extranjero con precio en dólares cargado: US$. Todos los demás: soles\nconst usd = $('Clientes').item.json.Moneda === 'USD' && has(L['1 mes - precio renovación USD']);\nconst suf = usd ? ' USD' : '';\nconst p = m => L[`${m} - precio renovación${suf}`];\nconst r2 = n => Math.round(n * 100) / 100;\nconst fmt = n => (usd ? 'US$' : 's/.') + r2(n);\nconst m1 = p('1 mes');\n\n// Si no hay precio mensual, se deja el mensaje como estaba\nif (!has(m1)) return { json: $json };\n\nconst dto = (meses, v) => Math.round((1 - v / (m1 * meses)) * 100);\nconst linea = (t, v) => `${t}: ${has(v) ? fmt(v) : 'No disponible'}`;\nconst plan = (meses, v) => {\n  if (!has(v)) return 'No disponible*';\n  const d = dto(meses, v);\n  return `${fmt(v)}*${d > 0 ? ` (${d}% dsct.)` : ''} 👉 ${fmt(v / meses)} al mes`;\n};\n\nreturn {\n  json: {\n    ...$json,\n    Precios: [linea('1 mes', m1), linea('2 meses', p('2 meses')), linea('3 meses', p('3 meses')),\n              linea('6 meses', p('6 meses')), linea('12 meses', p('12 meses'))].join('\\n'),\n    Precio_1_mes: fmt(m1),\n    Precio_2_meses: plan(2, p('2 meses')),\n    Precio_3_meses: plan(3, p('3 meses')),\n    Precio_6_meses: plan(6, p('6 meses')),\n    Precio_12_meses: plan(12, p('12 meses')),\n  }\n};"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
@@ -9316,6 +9316,6 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 1,
-  "updatedAt": "2026-12-22T05:31:37.899Z",
-  "versionId": "1ecea136-e4e2-46d0-bd07-5498f3d2b6e3"
+  "updatedAt": "2026-12-30T09:47:56.793Z",
+  "versionId": "36537df4-b83d-4d6b-b180-25243f01f26e"
 }
